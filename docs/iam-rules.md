@@ -28,6 +28,30 @@ I used the first 80% of elapsed time to check the rule. The reporting period sta
 
 The sign-in time determines which period gets the case. A warning just before the cutoff can still count if no earlier sign-in has used it.
 
+## Session mismatches
+
+In the same reporting period, the service recorded 675 mismatch flags across 621 distinct session IDs and 397 accounts. A flag means the client's details changed during a session. It doesn't explain why.
+
+| Channel | Mismatch flags |
+| --- | ---: |
+| `admin_console` | 5 |
+| `login_portal` | 544 |
+| `provisioning_api` | 12 |
+| `service_api` | 114 |
+| `system_jobs` | 0 |
+
+## Access grants by channel
+
+The provisioning integration accounted for 54,909 of 54,926 grants in this period. Each assignment counts once. I excluded removals, so these totals can't show who still has access.
+
+| Channel | Role grants | Group additions | App grants |
+| --- | ---: | ---: | ---: |
+| `admin_console` | 4 | 0 | 0 |
+| `login_portal` | 0 | 0 | 0 |
+| `provisioning_api` | 36,606 | 18,303 | 0 |
+| `service_api` | 8 | 5 | 0 |
+| `system_jobs` | 0 | 0 | 0 |
+
 ## Reproduce the counts
 
 Save the [IAM-UEBA v1 files](https://zenodo.org/records/22871318) in `data/raw/`. From the project root with Python 3.12 or later, run the following commands.
@@ -39,4 +63,4 @@ python3 -m unittest discover -s tests
 
 The [report script](../scripts/report_iam_rules.py) verifies the CSV and rebuilds the local SQLite table. It compares the [Python rule](../secops_lab/iam_rules.py) with an independent [SQL query](../sql/iam_signins.sql) for both windows in both periods. A difference in any sign-in or warning ID stops the report.
 
-Only aggregate counts appear here. See the [source and license](data-report.md#source) for attribution and the restriction on identifying people behind the tokens.
+The [SQLite views](../sql/iam_views.sql) `iam_session_mismatches` and `iam_access_grants` retain the full history in `private/iam.sqlite3`. The tables above use the reporting period only. See the [source and license](data-report.md#source) for attribution and the restriction on identifying people behind the tokens.

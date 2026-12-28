@@ -65,3 +65,41 @@ class DatabaseTests(unittest.TestCase):
             with self.subTest(wrong=wrong), patch.object(report, "reference_pairs", return_value=wrong):
                 with self.assertRaisesRegex(ValueError, "disagree"):
                     report.checked_windows(self.db, self.period)
+
+    def test_views_keep_source_ids_and_report_only_in_period_by_channel(self):
+        # Repeated flags can refer to one session. Revocations are never grants.
+        rows = [
+            (-1, "assign_app", "admin_console", ""),
+            (0, "flag_session_mismatch", "login_portal", "<session:1>"),
+            (1, "flag_session_mismatch", "login_portal", "<session:1>"),
+            (2, "assign_role", "admin_console", ""),
+            (3, "assign_group", "provisioning_api", ""),
+            (4, "assign_app", "provisioning_api", ""),
+            (5, "unassign_app", "provisioning_api", ""),
+            (6, "unassign_role", "admin_console", ""),
+            (7, "unassign_group", "provisioning_api", ""),
+            (8, "notify_password_expiring", "system_jobs", ""),
+            (5000, "flag_session_mismatch", "admin_console", "<session:2>"),
+        ]
+        self.db.executemany("""
+            INSERT INTO iam_events (event_id, timestamp, actor, action, event_source, session)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, [(i, (BASE + timedelta(seconds=t)).isoformat(), FIRST, action, source, session)
+              for i, (t, action, source, session) in enumerate(rows)])
+        report.install_views(self.db)
+        report.install_views(self.db)
+        self.assertEqual(self.db.execute(
+            "SELECT event_id FROM iam_session_mismatches ORDER BY event_id"
+        ).fetchall(), [(1,), (2,), (10,)])
+        self.assertEqual(self.db.execute(
+            "SELECT event_id FROM iam_access_grants ORDER BY event_id"
+        ).fetchall(), [(0,), (3,), (4,), (5,)])
+        text = report.activity_sections(self.db, self.period)
+        self.assertIn("2 mismatch flags across 1 distinct session", text)
+        self.assertIn("| `login_portal` | 2 |", text)
+        self.assertIn("| `admin_console` | 1 | 0 | 0 |", text)
+        self.assertIn("| `provisioning_api` | 0 | 1 | 1 |", text)
+        self.assertIn("| `system_jobs` | 0 | 0 | 0 |", text)
+        self.assertIn("2 of 3 grants", text)
+        self.assertNotIn("<session:", text)
+        self.assertNotIn("<user:", text)
