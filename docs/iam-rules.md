@@ -37,4 +37,6 @@ python3 scripts/report_iam_rules.py
 python3 -m unittest discover -s tests
 ```
 
-The [report script](../scripts/report_iam_rules.py) verifies the CSV, rebuilds the local SQLite table and runs the [Python rule](../secops_lab/iam_rules.py). Only aggregate counts appear here. See the [source and license](data-report.md#source) for attribution and the restriction on identifying people behind the tokens.
+The [report script](../scripts/report_iam_rules.py) verifies the CSV and rebuilds the local SQLite table. It compares the [Python rule](../secops_lab/iam_rules.py) with an independent [SQL query](../sql/iam_signins.sql) for both windows in both periods. A difference in any sign-in or warning ID stops the report.
+
+Only aggregate counts appear here. See the [source and license](data-report.md#source) for attribution and the restriction on identifying people behind the tokens.

@@ -16,11 +16,24 @@ if __package__ in (None, ""):
 from secops_lab import iam, iam_rules
 
 
+def reference_pairs(db, period, minutes):
+    query = (ROOT / "sql/iam_signins.sql").read_text(encoding="utf-8")
+    return db.execute(query, {
+        "start": period.start.isoformat(),
+        "stop": period.stop.isoformat(),
+        "minutes": minutes,
+    }).fetchall()
+
+
 def checked_windows(db, period):
     short = iam_rules.review_period(db, period, 15)
     long = iam_rules.review_period(db, period, 30)
     if short.sign_ins != long.sign_ins or not set(short.matches) <= set(long.matches):
         raise ValueError("The two windows disagree on sign-ins or shared matches")
+    for minutes, review in ((15, short), (30, long)):
+        pairs = sorted((m.sign_in.event_id, m.warning.event_id) for m in review.matches)
+        if pairs != reference_pairs(db, period, minutes):
+            raise ValueError(f"Python and SQL disagree on the {minutes}-minute event IDs")
     return short, long
 
 
@@ -79,7 +92,9 @@ python3 scripts/report_iam_rules.py
 python3 -m unittest discover -s tests
 ```
 
-The [report script](../scripts/report_iam_rules.py) verifies the CSV, rebuilds the local SQLite table and runs the [Python rule](../secops_lab/iam_rules.py). Only aggregate counts appear here. See the [source and license](data-report.md#source) for attribution and the restriction on identifying people behind the tokens.
+The [report script](../scripts/report_iam_rules.py) verifies the CSV and rebuilds the local SQLite table. It compares the [Python rule](../secops_lab/iam_rules.py) with an independent [SQL query](../sql/iam_signins.sql) for both windows in both periods. A difference in any sign-in or warning ID stops the report.
+
+Only aggregate counts appear here. See the [source and license](data-report.md#source) for attribution and the restriction on identifying people behind the tokens.
 """
 
 
