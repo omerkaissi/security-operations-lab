@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28  Offline sign-in review
+
+Run `python3 -m secops_lab.demo` to choose one of six sign-ins and decide what to do before seeing the next seven days. The [demo guide](docs/iam-demo.md) explains how to export the four-column queue and review 15 separate cases locally.
+
 ## 2026-12-28  Comparing sign-in windows
 
 The [sign-in report](docs/iam-rules.md) counts each successful sign-in once and checks the event IDs with SQL. In the final 20% of the recorded time, extending the window from 15 to 30 minutes added 44 sign-ins across 43 accounts.
