@@ -1,4 +1,4 @@
-# Event data dictionary — schema 1.0
+# Simulated event data dictionary (schema 1.0)
 
 One JSON object per nonblank JSONL line. Every record is fictional. The common `schema_version` is the string `1.0`. The formal artifact is `schema/event.schema.json`; the Checkpoint 02 runtime loader validates these documented event shapes. JSON Schema's `format` annotation alone is not a complete timestamp validator.
 
@@ -26,6 +26,6 @@ Runtime numeric validation is deliberately stricter than JSON Schema's mathemati
 
 `synthetic` appears in policy/labels/context and the enclosing documentation rather than as a signal on each event. Event records contain no scenario ID, maliciousness, expected alert, priority answer or disposition. Operational context likewise carries no scenario truth. Optional missing IP/session/change approval evidence must be surfaced to an analyst; missing mandatory fields are validation errors.
 
-Normalize instants to UTC before ordering, comparing IDs or evaluating windows. Do not assume a local timezone. Preserve adequate line/event context in validation errors. Equivalent offset representations normalize to the same instant. See PROJECT_SPEC.md for duplicate/conflict handling and deterministic tie order.
+The [simulation loader](../secops_lab/core.py) validates each event and converts its timestamp to UTC. Repeated IDs with identical normalized fields count once. If the fields disagree, the loader reports the conflicting lines and excludes every version of that ID. At the same instant, failed sign-ins come first. Within each group, events sort by ID.
 
-The original fixtures contain sign-ins only. The separate Checkpoint 03 fixtures exercise all three implemented rules; see the detection catalog and recorded results.
+The original examples contain sign-ins only. The [combined scenarios](scenario_matrix.md) exercise all three [simulation rules](detection_catalog.md).
