@@ -4,7 +4,7 @@
 
 ## Scope and observations
 
-The [Checkpoint 03 alert output](../../reports/checkpoint03_alerts.json) contains `signin_failure_then_success:1.0:evt_012` with evidence in [checkpoint03.jsonl](../../data/events/checkpoint03.jsonl). All normalized times are UTC on 2026-01-15.
+The [Checkpoint 03 alert output](../../../reports/checkpoint03_alerts.json) contains `signin_failure_then_success:1.0:evt_012` with evidence in [checkpoint03.jsonl](../../../data/events/checkpoint03.jsonl). All normalized times are UTC on 2026-01-15.
 
 | Normalized time | Event | Observed outcome |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ The six events use `actor_029`, documentation IP `198.51.100.29` and distinct se
 
 Legitimate forgotten-password retries and unauthorized attempts are both compatible with this pattern. The log does not include an MFA decision, device posture, user confirmation or enough session telemetry to distinguish those explanations. Distinct session IDs and a shared IP do not independently establish a single continuous session or the actor's intent.
 
-The separately authored [training labels](../../data/labels/checkpoint03.json) describe this sequence as benign forgotten-password retries. That is an artificial exercise answer, not confirmation observed in the event data. **For the authored evaluation**, the candidate is a security false positive; **for an analyst using only these records**, the case remains indeterminate. Do not rewrite the label or claim a real user confirmed it.
+The separately authored [training labels](../../../data/labels/checkpoint03.json) describe this sequence as benign forgotten-password retries. That is an artificial exercise answer, not confirmation observed in the event data. **For the authored evaluation**, the candidate is a security false positive; **for an analyst using only these records**, the case remains indeterminate. Do not rewrite the label or claim a real user confirmed it.
 
 ## Proposed follow-up and disposition
 
@@ -29,7 +29,7 @@ Preserve the event sequence and ask for independent user confirmation through an
 
 ## Synthetic follow-up exercise: simulated benign closure
 
-The original assessment above remains the historical initial assessment. The following records were authored later as separate [fictional follow-up evidence](../../data/investigations/followup_evidence_v1.json), not taken from scenario labels. No real person was contacted.
+The original assessment above remains the historical initial assessment. The following records were authored later as separate [fictional follow-up evidence](../../../data/investigations/followup_evidence_v1.json), not taken from scenario labels. No real person was contacted.
 
 | Time (UTC) | Paper evidence | What it supports |
 | --- | --- | --- |

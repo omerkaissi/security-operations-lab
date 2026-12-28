@@ -4,7 +4,7 @@
 
 ## Scope and source records
 
-The [Checkpoint 03 alert output](../../reports/checkpoint03_alerts.json) groups `signin_failure_then_success:1.0:evt_006` and `unexpected_protected_role:1.0:role_002` under the same actor. The grouping is an actor-based triage aid. It does not establish that the sign-in caused the later role assignment or that both actions came from the same person or session. Source events are in [checkpoint03.jsonl](../../data/events/checkpoint03.jsonl); relevant operational approval is in [policy.json](../../config/policy.json). All times below are UTC on 2026-01-15.
+The [Checkpoint 03 alert output](../../../reports/checkpoint03_alerts.json) groups `signin_failure_then_success:1.0:evt_006` and `unexpected_protected_role:1.0:role_002` under the same actor. The grouping is an actor-based triage aid. It does not establish that the sign-in caused the later role assignment or that both actions came from the same person or session. Source events are in [checkpoint03.jsonl](../../../data/events/checkpoint03.jsonl); relevant operational approval is in [policy.json](../../../config/policy.json). All times below are UTC on 2026-01-15.
 
 ## Observations
 
@@ -36,7 +36,7 @@ These are proposed actions, not steps performed. Keep the case **open / indeterm
 
 ## Synthetic follow-up exercise: simulated escalation
 
-The initial open / indeterminate assessment above remains the historical assessment. Separate [fictional follow-up evidence](../../data/investigations/followup_evidence_v1.json) supplies the following exercise-only records; no real user or change owner was contacted.
+The initial open / indeterminate assessment above remains the historical assessment. Separate [fictional follow-up evidence](../../../data/investigations/followup_evidence_v1.json) supplies the following exercise-only records; no real user or change owner was contacted.
 
 | Time (UTC) | Paper evidence | What it supports |
 | --- | --- | --- |

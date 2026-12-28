@@ -1,16 +1,18 @@
-# Detection catalog — Checkpoint 03
+# Detection rules for the labeled simulations
 
 All rules consume validated, deduplicated, UTC-normalized events and operational policy, never labels. Severity is potential impact, confidence is observation strength, and none of these rules proves intent. Input errors produce partial output; approval decisions apply only to accepted input, so a partial run cannot establish the true complete-period approval usage.
 
-## Sign-in failure then success — `signin_failure_then_success` 1.0
+## Sign-in failure then success (`signin_failure_then_success` 1.0)
 
-The success event anchors the candidate. Apply the actor-specific, latest-failure-anchored inclusive policy windows and reset at every success as specified in PROJECT_SPEC.md. Evidence is chronological by instant then ID.
+For each successful sign-in, the [baseline rule](../secops_lab/core.py) checks failures by the same account since its previous success. It counts failures in the ten minutes ending at the latest failure. At least five failures followed by success within five minutes of that last failure trigger one alert. Both time limits include the exact endpoint.
 
-## Protected role assignment — `unexpected_protected_role` 1.0
+Every success clears the account's previous failures. For events at the same instant, the [simulation loader](data_dictionary.md) processes failed sign-ins first. The alert lists the evidence by time, then event ID.
+
+## Protected role assignment (`unexpected_protected_role` 1.0)
 
 Each successful protected-role assignment is evaluated independently. The supplied change ID must identify an approval with matching actor, target, new role, and inclusive UTC interval. Missing ID, unknown ID, or a known ID whose dimensions differ are distinct reasons. Show the comparisons against every policy approval, including per-dimension results; a matching approval suppresses the candidate. A failed change or unprotected new role does not trigger. Candidate ID is the rule/version and the event ID.
 
-## Large or over-cap export — `large_export` 1.0
+## Large or over-cap export (`large_export` 1.0)
 
 For each successful export, order by normalized timestamp then event ID and evaluate its actor and resource separately. The inclusive rolling window `[event time − window_seconds, event time]` includes prior successful events at the same timestamp only when their IDs sort earlier, plus the anchor event. Failed operations contribute zero. Each qualifying anchor produces one alert; overlapping windows are not coalesced, so each individual event has traceable evidence. Alert ID uses the anchor ID; evidence contains all successful events in that window in chronological order then ID. A zero-count anchor can therefore produce another alert while a window remains qualifying. No unseen or future event is included.
 

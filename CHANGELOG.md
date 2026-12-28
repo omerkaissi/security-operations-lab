@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28  Sign-in reviews and simulation exercises
+
+The [README](README.md) now opens with a sign-in review and shows how to try the offline demo. The [simulation guide](docs/simulation/README.md) collects the fictional investigations, phishing walkthrough, hands-on exercise and commands for the labeled test set.
+
 ## 2026-12-28  Fifteen sign-in reviews
 
 The [case table](docs/cases/README.md) pairs each decision with what the log showed over the next seven days. [R01](docs/cases/r01.md) and [R02](docs/cases/r02.md) include the original reasoning, and R02 also has a separate note written after the follow-up.

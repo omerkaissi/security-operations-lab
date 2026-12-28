@@ -1,4 +1,8 @@
-# Scenario matrix
+# Labeled simulation scenarios
+
+These fictional scenarios have their own identifiers. For example, R02 here is a
+role change with a missing change ID. [R02 in the IAM-UEBA reviews](cases/r02.md)
+is a sign-in after three password warnings.
 
 ## Authored first fixtures
 
@@ -13,20 +17,22 @@ These expectations were specified before the detector was implemented. The match
 
 19 unique events, four actors, four successes and fifteen failures. The generator shuffles line order with seed 20261030. `evt_007` represents 10:00 UTC as `03:00:00-07:00` to exercise timezone normalization. Inputs have opaque identifiers; semantic truth appears only in labels.
 
-The Checkpoint 02 detector exactly matched the authored candidates and evidence. Compared with the four separate scenario truth labels, the observed scenario-level security counts are TP=1, FP=1, TN=1, FN=1. These hand-authored cases do not support a real-world performance claim; see PROGRESS.md.
+The detector matched the expected alerts and evidence in these four examples.
+Against the [fictional labels](../data/labels/signins.json), the four scenarios
+gave one true positive, one false positive, one true negative and one false negative.
 
-## Coverage roadmap
+## Simulation test coverage
 
 | Area | Required cases | Checkpoint |
 | --- | --- | --- |
-| Sign-ins | Four/five/six failures; exactly and just outside 10 and 5 minutes; same timestamp; repeated successes; reset on nonqualifying success | 02 — tested |
-| Isolation | Separate actors; multiple IPs; no cross-actor accumulation | 02 — tested |
-| Input quality | Identical IDs, equivalent UTC IDs, conflicting IDs, shuffled input, invalid date, missing timezone/field, blank/malformed line, unknown fields, empty file | 02 — tested |
-| Roles | Approved actor/target/role/interval, missing/unknown ID, expired/mismatched approval, failed change, unprotected role | 03 — tested |
-| Exports | 999/1000/1001 records, 15-minute boundary and just outside, burst, actor/resource isolation, failed/duplicate events | 03 — tested |
-| Export approvals | Allowed job, wrong resource, outside interval, aggregate above cap, unrelated activity by the same account | 03 — tested |
+| Sign-ins | Four/five/six failures; exactly and just outside 10 and 5 minutes; same timestamp; repeated successes; reset on nonqualifying success | 02 (tested) |
+| Isolation | Separate actors; multiple IPs; no cross-actor accumulation | 02 (tested) |
+| Input quality | Identical IDs, equivalent UTC IDs, conflicting IDs, shuffled input, invalid date, missing timezone/field, blank/malformed line, unknown fields, empty file | 02 (tested) |
+| Roles | Approved actor/target/role/interval, missing/unknown ID, expired/mismatched approval, failed change, unprotected role | 03 (tested) |
+| Exports | 999/1000/1001 records, 15-minute boundary and just outside, burst, actor/resource isolation, failed/duplicate events | 03 (tested) |
+| Export approvals | Allowed job, wrong resource, outside interval, aggregate above cap, unrelated activity by the same account | 03 (tested) |
 | Reproduction | Stable alert/evidence identities, end-to-end expected matches, truthful partial-output counts | 02–03 |
-| Analyst records | Suspicious and benign cases tied to actual generated alerts; paper-only phishing walkthrough | 04 — completed and evidence checked |
+| Analyst records | Suspicious and benign cases tied to actual generated alerts; paper-only phishing walkthrough | 04 (evidence checked) |
 
 The S01 and S04 intent labels are authored simulation truth. The log pattern alone cannot establish that intent. Likewise S02's benign label must not be presented as a user confirmation observed in the logs.
 
