@@ -117,6 +117,7 @@ class ProfileTests(IAMFixture):
             report = profile_iam.render_report(db)
         self.assertIn("| Within 15 minutes | 3 | 2 | 2 |", report)
         self.assertIn("| Within 30 minutes | 7 | 2 | 4 |", report)
+        self.assertIn("4 pairs and 2 distinct sign-ins", report)
         self.assertIn("0 of 10 events (0.00%)", report)
 
     def test_report_counts_nonempty_sessions_and_grants_without_removals(self):
@@ -137,14 +138,32 @@ class ProfileTests(IAMFixture):
             profile_iam.main(args)
             self.assertEqual(first, output.read_bytes())
         report = first.decode()
-        for fragment in ("2 of 8 events (25.00%)", "| `admin_console` | 5 |", "| `login_portal` | 3 |",
-                         "| `assign_role` | 2 |", "| `flag_session_mismatch` | 1 |",
+        for fragment in ("2 of 8 events (25.00%)", "| `admin_console` | 5 | 0 |", "| `login_portal` | 3 | 2 |",
+                         "| `assign_role` | 2 | 0 |", "| `flag_session_mismatch` | 1 | 1 |",
                          "| Within 30 minutes | 0 | 0 | 0 |", "blank target (2)", "`unknown` (1)",
                          "remaining 5 events", "2 role grants"):
             self.assertIn(fragment, report)
         self.assertNotIn("<user:", report)
         self.assertNotIn("<session:", report)
         self.assertNotIn(str(self.source), report)
+
+    def test_default_paths_keep_both_downloads_unchanged(self):
+        root = self.source.parent
+        self.source = root / "data" / "raw" / "events.csv"
+        self.source.parent.mkdir(parents=True)
+        descriptor = self.source.with_name("README.md")
+        descriptor.write_text("Synthetic test descriptor", encoding="utf-8")
+        self.write_csv([event(1, "exceed_failed_password_limit"),
+                        event(2, stamp="2022-01-01T12:05:00", session="<session:1>")])
+        original = self.source.read_bytes()
+        with patch.object(profile_iam, "ROOT", root), self.manifest(2), redirect_stdout(io.StringIO()):
+            profile_iam.main([])
+        self.assertEqual(self.source.read_bytes(), original)
+        self.assertEqual(descriptor.read_text(encoding="utf-8"), "Synthetic test descriptor")
+        self.assertTrue(self.database.is_file())
+        report = (root / "docs/data-report.md").read_text(encoding="utf-8")
+        self.assertIn("| Within 15 minutes | 1 | 1 | 1 |", report)
+        self.assertIn("Matching by session would miss every pair.", report)
 
     def test_invalid_input_and_overlapping_paths_leave_source_and_report_untouched(self):
         self.write_csv([event(1)])
