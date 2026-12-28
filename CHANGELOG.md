@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28  Fifteen sign-in reviews
+
+The [case table](docs/cases/README.md) pairs each decision with what the log showed over the next seven days. [R01](docs/cases/r01.md) and [R02](docs/cases/r02.md) include the original reasoning, and R02 also has a separate note written after the follow-up.
+
 ## 2026-12-28  Offline sign-in review
 
 Run `python3 -m secops_lab.demo` to choose one of six sign-ins and decide what to do before seeing the next seven days. The [demo guide](docs/iam-demo.md) explains how to export the four-column queue and review 15 separate cases locally.
