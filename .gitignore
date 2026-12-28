@@ -16,7 +16,11 @@ private/
 
 .tools/
 
-# Local IAM-UEBA download, working database and SQLite sidecars
+# IAM-UEBA source files and the local working database
+data/raw/
+private/iam.sqlite3
+
+# Also ignore copies and SQLite sidecars outside those directories
 events.csv
 events (*).csv
 *.sqlite3
