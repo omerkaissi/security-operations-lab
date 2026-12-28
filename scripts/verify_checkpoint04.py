@@ -7,8 +7,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = [ROOT / "docs/investigations/actor_017.md", ROOT / "docs/investigations/actor_029.md"]
-PLAYBOOK = ROOT / "docs/phishing_response_playbook.md"
+CASES = [ROOT / "docs/simulation/investigations/actor_017.md", ROOT / "docs/simulation/investigations/actor_029.md"]
+PLAYBOOK = ROOT / "docs/simulation/phishing_response_playbook.md"
 
 
 def require(condition, message):

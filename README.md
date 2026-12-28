@@ -33,7 +33,7 @@ Extending the window from 15 to 30 minutes added 44 sign-ins across 43 accounts.
 
 ## Labeled test set
 
-The original [16 simulated scenarios](docs/scenario_matrix.md) use fictional sign-ins, role changes and data exports to test the rules against known answers. Try the [hands-on exercise](docs/hands_on_exercise.md) or read the [phishing walkthrough](docs/phishing_response_playbook.md).
+The original [16 simulated scenarios](docs/scenario_matrix.md) use fictional sign-ins, role changes and data exports to test the rules against known answers. [Run the simulations](docs/simulation/README.md), try the [hands-on exercise](docs/simulation/hands_on_exercise.md) or read the [phishing walkthrough](docs/simulation/phishing_response_playbook.md).
 
 ```sh
 python3 -m unittest discover -s tests

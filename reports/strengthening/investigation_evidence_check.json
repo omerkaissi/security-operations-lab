@@ -5,7 +5,7 @@
         "signin_failure_then_success:1.0:evt_006",
         "unexpected_protected_role:1.0:role_002"
       ],
-      "document": "docs/investigations/actor_017.md",
+      "document": "docs/simulation/investigations/actor_017.md",
       "event_ids": [
         "evt_001",
         "evt_002",
@@ -20,7 +20,7 @@
       "alert_ids": [
         "signin_failure_then_success:1.0:evt_012"
       ],
-      "document": "docs/investigations/actor_029.md",
+      "document": "docs/simulation/investigations/actor_029.md",
       "event_ids": [
         "evt_007",
         "evt_008",
