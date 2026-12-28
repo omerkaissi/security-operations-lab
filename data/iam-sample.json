@@ -1,0 +1,152 @@
+{
+  "source": {
+    "title": "IAM-UEBA Dataset v1 (2026)",
+    "authors": "Vicente Jesús Mayor Gallego, Rafael María Estepa Alonso, Antonio José Estepa Alonso and Jesús E. Diaz-Verdejo",
+    "url": "https://doi.org/10.5281/zenodo.22871318",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Selected sign-ins, calculated relative times and comparisons, and grouped activity. IDs refer to the original events. No incident labels are available.",
+    "notice": "Do not try to identify people, accounts, addresses or organizations."
+  },
+  "seed": 20261228,
+  "cases": [
+    {
+      "case": "P01",
+      "source_event_id": 2257703,
+      "known": {
+        "sign_ins_30d": 1,
+        "previous_sign_in": {
+          "source_event_id": 2255205,
+          "seconds_ago": 158095,
+          "same_client": true,
+          "same_address": true
+        },
+        "warnings_30m": 1,
+        "latest_warning": {
+          "source_event_id": 2257694,
+          "seconds_ago": 110,
+          "same_client": true,
+          "same_address": true
+        },
+        "reset_ids_24h": [],
+        "mismatch_ids_24h": []
+      },
+      "later": []
+    },
+    {
+      "case": "P02",
+      "source_event_id": 2008112,
+      "known": {
+        "sign_ins_30d": 1,
+        "previous_sign_in": {
+          "source_event_id": 2008094,
+          "seconds_ago": 109,
+          "same_client": true,
+          "same_address": true
+        },
+        "warnings_30m": 0,
+        "latest_warning": null,
+        "reset_ids_24h": [],
+        "mismatch_ids_24h": []
+      },
+      "later": []
+    },
+    {
+      "case": "P03",
+      "source_event_id": 2022758,
+      "known": {
+        "sign_ins_30d": 9,
+        "previous_sign_in": {
+          "source_event_id": 2022600,
+          "seconds_ago": 1840,
+          "same_client": true,
+          "same_address": true
+        },
+        "warnings_30m": 0,
+        "latest_warning": null,
+        "reset_ids_24h": [],
+        "mismatch_ids_24h": []
+      },
+      "later": []
+    },
+    {
+      "case": "P04",
+      "source_event_id": 1978839,
+      "known": {
+        "sign_ins_30d": 0,
+        "previous_sign_in": null,
+        "warnings_30m": 2,
+        "latest_warning": {
+          "source_event_id": 1978837,
+          "seconds_ago": 215,
+          "same_client": true,
+          "same_address": true
+        },
+        "reset_ids_24h": [
+          1976745
+        ],
+        "mismatch_ids_24h": []
+      },
+      "later": [
+        {
+          "activity": "Successful sign-in",
+          "count": 2,
+          "first_after_seconds": 9250,
+          "first_source_event_id": 1979159,
+          "same_client": true,
+          "same_address": true
+        }
+      ]
+    },
+    {
+      "case": "P05",
+      "source_event_id": 2074012,
+      "known": {
+        "sign_ins_30d": 1,
+        "previous_sign_in": {
+          "source_event_id": 2073855,
+          "seconds_ago": 2043,
+          "same_client": false,
+          "same_address": false
+        },
+        "warnings_30m": 1,
+        "latest_warning": {
+          "source_event_id": 2073882,
+          "seconds_ago": 1732,
+          "same_client": false,
+          "same_address": true
+        },
+        "reset_ids_24h": [],
+        "mismatch_ids_24h": []
+      },
+      "later": [
+        {
+          "activity": "Successful sign-in",
+          "count": 2,
+          "first_after_seconds": 1093,
+          "first_source_event_id": 2074090,
+          "same_client": false,
+          "same_address": true
+        }
+      ]
+    },
+    {
+      "case": "P06",
+      "source_event_id": 2211693,
+      "known": {
+        "sign_ins_30d": 0,
+        "previous_sign_in": null,
+        "warnings_30m": 3,
+        "latest_warning": {
+          "source_event_id": 2211620,
+          "seconds_ago": 1216,
+          "same_client": true,
+          "same_address": true
+        },
+        "reset_ids_24h": [],
+        "mismatch_ids_24h": []
+      },
+      "later": []
+    }
+  ]
+}
