@@ -32,6 +32,24 @@ class SignInReview(NamedTuple):
     ambiguous_event_ids: frozenset[int]
 
 
+class Period(NamedTuple):
+    """An inclusive start and exclusive stop on the recorded clock."""
+
+    start: datetime
+    stop: datetime
+
+
+def split_periods(db) -> tuple[Period, Period]:
+    """Split elapsed time across the full log, including non-sign-in activity."""
+    low, high = db.execute("SELECT min(timestamp), max(timestamp) FROM iam_events").fetchone()
+    if not low or low == high:
+        raise ValueError("The 80/20 split needs at least two distinct timestamps")
+    first, last = datetime.fromisoformat(low), datetime.fromisoformat(high)
+    cutoff = first + (last - first) * 4 / 5
+    # IAM-UEBA records whole seconds. Include the very last second of the file.
+    return Period(first, cutoff), Period(cutoff, last + timedelta(seconds=1))
+
+
 def match_sign_ins(events: Iterable[AuthEvent], window_minutes: int = 30) -> SignInReview:
     """Use one sign-in per warning and the most recent warning per sign-in.
 
@@ -76,3 +94,30 @@ def match_sign_ins(events: Iterable[AuthEvent], window_minutes: int = 30) -> Sig
                 pending = warning
 
     return SignInReview(tuple(sign_ins), tuple(matches), frozenset(ambiguous))
+
+
+def review_period(db, period: Period, window_minutes: int) -> SignInReview:
+    """Count sign-ins by their own time, carrying in just enough prior history."""
+    if period.start >= period.stop:
+        raise ValueError("The start must precede the stop")
+    since = period.start - timedelta(minutes=window_minutes)
+    rows = db.execute(
+        """
+        SELECT event_id, timestamp, actor, action
+          FROM iam_events
+         WHERE timestamp >= ? AND timestamp < ? AND action IN (?, ?)
+        """,
+        (since.isoformat(), period.stop.isoformat(), WARNING, SIGN_IN),
+    )
+    events = [
+        AuthEvent(event_id, datetime.fromisoformat(stamp), actor, action)
+        for event_id, stamp, actor, action in rows
+    ]
+    # A sign-in just before the cutoff can already have used a warning.
+    review = match_sign_ins(events, window_minutes)
+    return SignInReview(
+        tuple(e for e in review.sign_ins if e.timestamp >= period.start),
+        tuple(m for m in review.matches if m.sign_in.timestamp >= period.start),
+        frozenset(e.event_id for e in events
+                  if e.timestamp >= period.start and e.event_id in review.ambiguous_event_ids),
+    )
