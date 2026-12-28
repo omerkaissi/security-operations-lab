@@ -22,6 +22,24 @@ session limits, password warnings, completed resets and account locks. It
 gives the time and ID of the first event of each kind. The log has no incident
 labels, so even a quiet week can't tell us whether the sign-in was authorized.
 
+## Practice queue
+
+```sh
+python3 -m secops_lab.demo --queue
+python3 -m secops_lab.demo --queue-csv reports/runs/iam-queue.csv
+```
+
+The screen and CSV have the same four columns. Use the case ID with
+`--case` to open that sign-in. The observation, priority and next check use
+only what was known at the time. A next check may need the original log.
+
+I give high priority to a session mismatch in the last day. I also put a
+warning in the last 30 minutes high on the list if there was a reset in the
+last day or the browser, operating system or address changed since the last
+sign-in. With none of those signals and a matching sign-in in the last
+30 days, priority is low. The rest get medium priority. This only sets the
+review order.
+
 ## Review a separate set
 
 With the original [IAM-UEBA v1 files](data-report.md#reproduce-the-counts)

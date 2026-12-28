@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 from textwrap import fill
 
+from . import iam_queue
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CHOICES = ("Close", "Verify", "Escalate")
@@ -147,13 +149,28 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="python3 -m secops_lab.demo", description=__doc__)
     parser.add_argument("--case", help="Open a single case, for example P04")
     parser.add_argument("--review", action="store_true", help="Record your own local review")
+    parser.add_argument("--queue", action="store_true", help="Show the four-column practice queue")
+    parser.add_argument("--queue-csv", type=Path, metavar="FILE", help="Export the practice queue")
     args = parser.parse_args(argv)
+    queue_requested = args.queue or args.queue_csv
+    if queue_requested and (args.review or args.case is not None):
+        parser.error("Use the practice queue separately from --review and --case.")
     try:
         cases = load_cases(args.review)
+        if queue_requested:
+            queue = iam_queue.rows(cases.values())
+            if args.queue:
+                iam_queue.display(queue)
+            if args.queue_csv:
+                iam_queue.export_csv(queue, args.queue_csv)
+                print(f"Wrote {len(queue)} cases to {args.queue_csv}.")
+            return
         mode = "local review" if args.review else "practice"
         print(f"IAM-UEBA v1  |  {len(cases)} {mode} cases  |  q to quit")
         if args.review:
             print("Your decision and reasoning will be saved locally before the follow-up.")
+        elif not args.case:
+            print("Run with --queue to see the suggested review order.")
         while True:
             case = choose(cases, args.review, args.case)
             name, event_id = case["case"], case["source_event_id"]
