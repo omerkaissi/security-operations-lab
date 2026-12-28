@@ -2,13 +2,13 @@
 
 A user signs in right after a password warning. What would you check before escalating?
 
-In [case R02](docs/cases/r02.md), the browser type, operating system family and network address matched the latest warning. I chose to verify the sign-in because there were three warnings and no previous sign-ins in 30 days.
+In [case R02](docs/cases/r02.md), the browser type, operating system family and network address matched the latest warning. With three warnings and no prior sign-in in 30 days, I'd ask the owner to confirm it.
 
-This offline lab uses anonymized logs from a real cloud identity service. You see only what was known at sign-in until you make a decision.
+This offline lab uses anonymized logs from a real cloud identity service. You decide using only what was known at sign-in.
 
 ## Try a case
 
-From the project folder, use Python 3.12 or later. The [sample](data/iam-sample.json) is included. No extra packages or downloads are needed.
+Run this from the project folder with Python 3.12 or later. The [sample](data/iam-sample.json) is included.
 
 ```sh
 python3 -m secops_lab.demo
@@ -20,7 +20,7 @@ Run `python3 -m secops_lab.demo --queue` to compare all six practice cases. The 
 
 ## What I found
 
-The service records a warning when an account exceeds its limit for failed password attempts. I matched each warning to the account's next successful sign-in. When several warnings led to the same sign-in, I counted it once and measured from the last warning.
+The service records a warning when an account exceeds its limit for failed password attempts. I matched each warning to the account's next successful sign-in. I counted each sign-in once, measuring from the latest warning.
 
 | What I checked | What I observed |
 | --- | --- |
@@ -29,7 +29,7 @@ The service records a warning when an account exceeds its limit for failed passw
 | [Practice cases](docs/iam-demo.md#how-i-picked-the-cases) | Four sign-ins followed warnings within 30 minutes. Two had no warning in that window. |
 | [My 15 separate reviews](docs/cases/README.md) | I chose to verify 14 and monitor one before seeing the follow-ups. |
 
-Extending the window from 15 to 30 minutes added 44 sign-ins across 43 accounts. That measures review workload. The log has no incident labels, so it can't tell us which sign-ins were unauthorized or whether my decisions were correct.
+These counts measure review workload. Extending the window to 30 minutes added 44 sign-ins across 43 accounts. The log has no incident labels, so it can't tell us which sign-ins were unauthorized or whether my decisions were correct.
 
 ## Labeled test set
 
@@ -38,6 +38,12 @@ The original [16 simulated scenarios](docs/scenario_matrix.md) use fictional sig
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+## Data source
+
+Vicente Jesús Mayor Gallego, Rafael María Estepa Alonso, Antonio José Estepa Alonso and Jesús E. Diaz-Verdejo, [IAM-UEBA Dataset, v1](https://doi.org/10.5281/zenodo.22871318), Zenodo (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+I grouped events, calculated time differences and summarized selected sign-ins. Do not try to re-identify people, accounts, addresses or organizations, including by linking these records to other data.
 
 ## How this was built
 <!-- Omer writes this in his own words before merging -->
