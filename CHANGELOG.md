@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28  Sign-in priority and daily workload
+
+I [compared two priority rules](docs/priority-rules.md) on all 21,496 successful sign-ins in the reporting period. The report shows why 10,695 changed level, where my 15 reviews landed and how often High sign-ins exceeded 15 reviews a day.
+
 ## 2026-12-28  How I chose the review method
 
 The README explains why I compared two time windows, how I kept follow-ups out of the initial decisions and where Codex helped with implementation.
