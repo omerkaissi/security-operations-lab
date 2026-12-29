@@ -60,3 +60,5 @@ I replaced that with a public log of 2.2 million real, anonymized events from a 
 I chose the 15- and 30-minute windows to see how much work a longer window would add. My rule for the review was to record a decision and a reason before seeing the next seven days.
 
 Start with [R02](docs/cases/r02.md). I chose to verify it, and the follow-up showed the account hitting the limit three more times, starting 33 seconds after the sign-in.
+
+I also ranked the warning signs behind the second priority rule, starting with a session mismatch and ending with a quiet account. Codex helped me write and test the loader, detection rules and SQL.
