@@ -1,5 +1,7 @@
 # Security Operations Lab
 
+[![Tests](https://github.com/omerkaissi/security-operations-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/omerkaissi/security-operations-lab/actions/workflows/ci.yml)
+
 A user signs in right after a password warning. What would you check before escalating?
 
 In [case R02](docs/cases/r02.md), the browser type, operating system family and network address matched the latest warning. With three warnings and no prior sign-in in 30 days, I'd ask the owner to confirm it.
