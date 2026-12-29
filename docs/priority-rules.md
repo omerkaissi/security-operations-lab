@@ -1,13 +1,17 @@
-# Can 15 reviews a day cover every High sign-in?
+# 68% fewer sign-ins at High or Medium priority
 
-I scored all [21,496 successful sign-ins in the reporting period](iam-rules.md#time-split) using only what was known at sign-in. The current rule peaked on July 18 with **16 High sign-ins**. The second rule marked **13** High that day.
+With the second rule, High and Medium together fell from **66.7 to 21.5 sign-ins a day**. The total number of High sign-ins rose from **598 to 766**.
+
+I scored all [21,496 successful sign-ins in the reporting period](iam-rules.md#time-split) using only what was known at sign-in.
 
 | Rule | High | Medium | Low | Peak High/day | High over limit | Days over limit |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Current | 598 (2.60) | 14,741 (64.09) | 6,157 (26.77) | 16 | 1 | 1 |
 | Second | 766 (3.33) | 4,176 (18.16) | 16,554 (71.97) | 13 | 0 | 0 |
 
-Parentheses show daily averages across [all 230 recorded dates](../reports/priority-by-day.csv), including the partial first and last days. I counted High sign-ins beyond the first 15 each day. Unused slots don't carry over.
+Parentheses show daily averages across [all 230 recorded dates](../reports/priority-by-day.csv), including the partial first and last days.
+
+I assumed 15 review slots a day, with no carryover. The current rule peaked on July 18 with **16 High sign-ins**. The second rule marked **13** High that day.
 
 ## How I set priority
 
@@ -40,6 +44,14 @@ Within each level I sorted by mismatch, warning count, reset, setup change and n
 | Medium | Low | R07, R08, R14 |
 | Low | Low | R04 |
 
+## Limits
+
+If the last sign-in was more than 30 days ago, neither rule detects a change in browser, OS or network address.
+
+The second rule moved **10,396 sign-ins** from Medium to Low because their only signal was a lack of sign-ins in the previous 30 days. Someone using a stolen password on a quiet account could go unnoticed if they didn't trigger a warning.
+
 I wrote the second rule after seeing the seven-day follow-ups for these 15 cases. I [fixed the rule before running the comparison](https://github.com/omerkaissi/security-operations-lab/commit/3c36b89d803b19669c1c131c5fce345a63387e95). The [log](data-report.md#source) has no incident labels. I can measure workload, but I can't tell which rule is more accurate.
+
+---
 
 With [IAM-UEBA v1](https://zenodo.org/records/22871318) in `data/raw/`, run `python3 scripts/report_priority_rules.py --check` to verify this page and the daily counts.

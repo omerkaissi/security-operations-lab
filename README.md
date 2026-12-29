@@ -26,7 +26,7 @@ The service records a warning when an account exceeds its limit for failed passw
 | --- | --- |
 | [Full log, 2021 to 2024](docs/data-report.md) | 2,184,272 events. None of the 18,542 password warnings had a session ID. |
 | [Last 20% of the recorded time](docs/iam-rules.md) | Of 21,496 successful sign-ins, 746 followed a warning within 15 minutes and 790 within 30 minutes. |
-| [Two priority rules at 15 reviews a day](docs/priority-rules.md) | The current rule marked 598 sign-ins High and went one over the daily limit on July 18. The second marked 766 High and stayed within the limit every day. |
+| [Two sign-in priority rules](docs/priority-rules.md) | With the second rule, High and Medium combined fell from 66.7 to 21.5 sign-ins a day, a 68% drop. The total marked High rose from 598 to 766. |
 | [Practice cases](docs/iam-demo.md#how-i-picked-the-cases) | Four sign-ins followed warnings within 30 minutes. Two had no warning in that window. |
 | [My 15 separate reviews](docs/cases/README.md) | I chose to verify 14 and monitor one before seeing the follow-ups. |
 

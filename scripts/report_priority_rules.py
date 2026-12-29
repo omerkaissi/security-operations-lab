@@ -101,15 +101,22 @@ def daily_csv(days):
 def render_report(scores, days, cases):
     capacity = iam_priority.DAILY_CAPACITY
     peak_date, busiest = max(days, key=lambda item: item[1]["current"]["High"])
-    totals = []
+    totals = {}
+    rows = []
     for rule in RULES:
         daily = [counts[rule] for _, counts in days]
         sums = sum(daily, Counter())
+        totals[rule] = sums
         levels = " | ".join(f"{sums[k]:,} ({sums[k] / len(days):.2f})" for k in LEVELS)
         peak = max(row["High"] for row in daily)
         over = sum(row["overflow"] > 0 for row in daily)
-        totals.append(f"| {rule.title()} | {levels} | {peak} | {sums['overflow']:,} | {over} |")
+        rows.append(f"| {rule.title()} | {levels} | {peak} | {sums['overflow']:,} | {over} |")
 
+    current, second = totals["current"], totals["second"]
+    current_combined = current["High"] + current["Medium"]
+    second_combined = second["High"] + second["Medium"]
+    reduction = (current_combined - second_combined) / current_combined if current_combined else 0
+    quiet_sign_ins = sum(s.current == "Medium" and s.second == "Low" and s.no_recent for s in scores)
     changes = Counter((s.current, s.second, s.change_reason()) for s in scores if s.current != s.second)
     reasons = "\n".join(
         f"| {old} → {new} | {why} | {count:,} |"
@@ -119,16 +126,20 @@ def render_report(scores, days, cases):
         f"| {old} | {new} | {', '.join(cases[old, new])} |"
         for old in LEVELS for new in LEVELS if (old, new) in cases
     )
-    summary = "\n".join(totals)
-    return f"""# Can {capacity} reviews a day cover every High sign-in?
+    summary = "\n".join(rows)
+    return f"""# {reduction:.0%} fewer sign-ins at High or Medium priority
 
-I scored all [{len(scores):,} successful sign-ins in the reporting period](iam-rules.md#time-split) using only what was known at sign-in. The current rule peaked on {peak_date:%B} {peak_date.day} with **{busiest['current']['High']} High sign-ins**. The second rule marked **{busiest['second']['High']}** High that day.
+With the second rule, High and Medium together fell from **{current_combined / len(days):.1f} to {second_combined / len(days):.1f} sign-ins a day**. The total number of High sign-ins rose from **{current['High']:,} to {second['High']:,}**.
+
+I scored all [{len(scores):,} successful sign-ins in the reporting period](iam-rules.md#time-split) using only what was known at sign-in.
 
 | Rule | High | Medium | Low | Peak High/day | High over limit | Days over limit |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 {summary}
 
-Parentheses show daily averages across [all {len(days)} recorded dates](../reports/priority-by-day.csv), including the partial first and last days. I counted High sign-ins beyond the first {capacity} each day. Unused slots don't carry over.
+Parentheses show daily averages across [all {len(days)} recorded dates](../reports/priority-by-day.csv), including the partial first and last days.
+
+I assumed {capacity} review slots a day, with no carryover. The current rule peaked on {peak_date:%B} {peak_date.day} with **{busiest['current']['High']} High sign-ins**. The second rule marked **{busiest['second']['High']}** High that day.
 
 ## How I set priority
 
@@ -153,7 +164,15 @@ Within each level I sorted by mismatch, warning count, reset, setup change and n
 | --- | --- | --- |
 {placements}
 
+## Limits
+
+If the last sign-in was more than 30 days ago, neither rule detects a change in browser, OS or network address.
+
+The second rule moved **{quiet_sign_ins:,} sign-ins** from Medium to Low because their only signal was a lack of sign-ins in the previous 30 days. Someone using a stolen password on a quiet account could go unnoticed if they didn't trigger a warning.
+
 I wrote the second rule after seeing the seven-day follow-ups for these 15 cases. I [fixed the rule before running the comparison](https://github.com/omerkaissi/security-operations-lab/commit/3c36b89d803b19669c1c131c5fce345a63387e95). The [log](data-report.md#source) has no incident labels. I can measure workload, but I can't tell which rule is more accurate.
+
+---
 
 With [IAM-UEBA v1](https://zenodo.org/records/22871318) in `data/raw/`, run `python3 scripts/report_priority_rules.py --check` to verify this page and the daily counts.
 """
