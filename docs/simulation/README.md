@@ -51,4 +51,5 @@ apply only to the fictional scenarios. For reviews from the anonymized identity
 log, see the [sign-in demo](../iam-demo.md).
 
 ## How this was built
-<!-- Omer writes this in his own words before merging -->
+
+These 16 scenarios are from the first version of the lab. The events are made up and the right answers are known, which makes them useful for one thing: checking that a rule fires when it should. The real log can't do that because nobody labeled which sign-ins were attacks.

@@ -33,4 +33,7 @@ Source event IDs link to the 228 MB [IAM-UEBA v1 log](../data-report.md#source).
 If the file opens at the top, search its first column for the ID.
 
 ## How this was built
-<!-- Omer writes this in his own words before merging -->
+
+A script picked the 15 sign-ins at random, five from each of three groups, so I didn't choose easy ones. For each case I saw only what was known at that moment: recent sign-ins, password warnings, resets and whether the browser, operating system and network address matched. I entered a decision and a reason, and only then did the tool show the next seven days.
+
+I chose to verify 14 of 15, which is cautious. A real team couldn't contact that many people, so with a full queue I'd need a stricter cutoff.
