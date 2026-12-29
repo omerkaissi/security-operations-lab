@@ -51,4 +51,6 @@ The first version ran on 33 events I made up. The rules worked, but I had writte
 
 I replaced that with a public log of 2.2 million real, anonymized events from a cloud identity service. The log records when an account hits its failed password limit, so I looked at who got in right after. Then I worked through 15 sign-ins one at a time, ten that followed a warning and five that didn't, and decided what I'd do before seeing what happened next.
 
-Start with [R02](docs/cases/r02.md). I chose to verify it, and the follow-up showed the account hitting the limit three more times, starting 33 seconds after the sign-in. I used Codex to write the rules and the review tool.
+I chose the 15- and 30-minute windows to see how much work a longer window would add. My rule for the review was to record a decision and a reason before seeing the next seven days. I used Codex to implement the matching rules and the review tool.
+
+Start with [R02](docs/cases/r02.md). I chose to verify it, and the follow-up showed the account hitting the limit three more times, starting 33 seconds after the sign-in.
