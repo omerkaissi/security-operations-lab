@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28  Ranking sign-in warnings
+
+The [README](README.md#how-this-was-built) explains which signals I ranked first and last in the [second priority rule](docs/priority-rules.md#how-i-set-priority) and where I had help writing and testing the code.
+
 ## 2026-12-28  PostgreSQL sign-in analysis
 
 I ran the 30-minute rule in PostgreSQL and got the same 790 sign-in IDs as Python. The [database guide](docs/postgres.md) covers the import, three queries and timing results. A partial index reduced median query time from 252.7 ms to 141.2 ms across seven runs per condition.
