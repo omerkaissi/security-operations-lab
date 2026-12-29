@@ -26,11 +26,14 @@ The service records a warning when an account exceeds its limit for failed passw
 | --- | --- |
 | [Full log, 2021 to 2024](docs/data-report.md) | 2,184,272 events. None of the 18,542 password warnings had a session ID. |
 | [Last 20% of the recorded time](docs/iam-rules.md) | Of 21,496 successful sign-ins, 746 followed a warning within 15 minutes and 790 within 30 minutes. |
+| [PostgreSQL analysis](docs/postgres.md) | PostgreSQL and Python flagged the same 790 sign-in IDs. With an index, median query time fell 44.1%, from 252.7 ms to 141.2 ms over seven runs per condition. |
 | [Two sign-in priority rules](docs/priority-rules.md) | With the second rule, High and Medium combined fell from 66.7 to 21.5 sign-ins a day, a 68% drop. The total marked High rose from 598 to 766. |
 | [Practice cases](docs/iam-demo.md#how-i-picked-the-cases) | Four sign-ins followed warnings within 30 minutes. Two had no warning in that window. |
 | [My 15 separate reviews](docs/cases/README.md) | I chose to verify 14 and monitor one before seeing the follow-ups. |
 
 These counts measure review workload. Extending the window to 30 minutes added 44 sign-ins across 43 accounts. The log has no incident labels, so it can't tell us which sign-ins were unauthorized or whether my decisions were correct.
+
+To run the [three SQL queries](sql/postgres/) on the full log, follow the [PostgreSQL setup guide](docs/postgres.md#run-it-locally). The practice cases above work without a database.
 
 ## Labeled test set
 
@@ -52,6 +55,6 @@ The first version ran on 33 events I made up. The rules worked, but I had writte
 
 I replaced that with a public log of 2.2 million real, anonymized events from a cloud identity service. The log records when an account hits its failed password limit, so I looked at who got in right after. Then I worked through 15 sign-ins one at a time, ten that followed a warning and five that didn't, and decided what I'd do before seeing what happened next.
 
-I chose the 15- and 30-minute windows to see how much work a longer window would add. My rule for the review was to record a decision and a reason before seeing the next seven days. I used Codex to implement the matching rules and the review tool.
+I chose the 15- and 30-minute windows to see how much work a longer window would add. My rule for the review was to record a decision and a reason before seeing the next seven days.
 
 Start with [R02](docs/cases/r02.md). I chose to verify it, and the follow-up showed the account hitting the limit three more times, starting 33 seconds after the sign-in.
