@@ -100,6 +100,7 @@ def daily_csv(days):
 
 def render_report(scores, days, cases):
     capacity = iam_priority.DAILY_CAPACITY
+    peak_date, busiest = max(days, key=lambda item: item[1]["current"]["High"])
     totals = []
     for rule in RULES:
         daily = [counts[rule] for _, counts in days]
@@ -119,28 +120,28 @@ def render_report(scores, days, cases):
         for old in LEVELS for new in LEVELS if (old, new) in cases
     )
     summary = "\n".join(totals)
-    return f"""# Which sign-ins fit into {capacity} reviews a day?
+    return f"""# Can {capacity} reviews a day cover every High sign-in?
 
-I compared two rules on all {len(scores):,} successful sign-ins in the [reporting period](iam-rules.md#time-split). **{changes.total():,} changed priority.** Each date gets {capacity} slots. A High sign-in beyond that day's limit counts as missed even if the next day is quiet.
+I scored all [{len(scores):,} successful sign-ins in the reporting period](iam-rules.md#time-split) using only what was known at sign-in. The current rule peaked on {peak_date:%B} {peak_date.day} with **{busiest['current']['High']} High sign-ins**. The second rule marked **{busiest['second']['High']}** High that day.
 
-| Rule | High | Medium | Low | Peak High in a day | High missed | Days over limit |
+| Rule | High | Medium | Low | Peak High/day | High over limit | Days over limit |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 {summary}
 
-Counts in parentheses are daily averages across [all {len(days)} dates](../reports/priority-by-day.csv), including the partial first and last days. I used the clock in the log.
+Parentheses show daily averages across [all {len(days)} recorded dates](../reports/priority-by-day.csv), including the partial first and last days. I counted High sign-ins beyond the first {capacity} each day. Unused slots don't carry over.
 
 ## How I set priority
 
-I put session mismatches first because something changed *during* a logged-in session. Switching from Wi-Fi to cellular could explain it. Password warnings only show trouble getting in.
+I put mismatches first because something changed *during* a logged-in session. It could be as harmless as switching from Wi-Fi to cellular. Password warnings only show trouble getting in.
 
-I counted each account's password-limit warnings in the prior 30 minutes and completed resets and mismatches in the prior 24 hours. I compared the browser and OS families and network address with the last sign-in in 30 days. A missing or tied previous sign-in can't establish a change. I excluded events in the same second.
+Both rules make a session mismatch in the past 24 hours High. I counted password-limit warnings over 30 minutes and completed resets over 24 hours for the same account. I compared browser family, OS family and network address with the last sign-in in 30 days. Missing or tied history can't establish a change. I excluded same-second events.
 
-- [Current](../secops_lab/iam_queue.py) gives High to a mismatch or a warning with a reset or setup change. Low requires a matching setup and no signals. Everything else is Medium.
-- [Second](../secops_lab/iam_priority.py) gives High to a mismatch or at least two warnings with a reset, a setup change or no sign-in in 30 days. Any remaining warning, reset or change gets Medium. Everything else gets Low.
+- The [current rule](../secops_lab/iam_queue.py) also gives High to at least one warning with a reset or setup change. Low requires a matching setup and no signals. The rest get Medium.
+- The [second rule](../secops_lab/iam_priority.py) also gives High to two or more warnings plus a reset, setup change or no sign-in in 30 days. Any remaining warning, reset or setup change gets Medium. The rest get Low.
 
 Within each level I sorted by mismatch, warning count, reset, setup change and no recent sign-in, highest first. Earlier sign-ins and then lower event IDs broke ties.
 
-## Why sign-ins moved
+## Why {changes.total():,} changed priority
 
 | Change | Reason | Sign-ins |
 | --- | --- | ---: |
@@ -152,9 +153,9 @@ Within each level I sorted by mismatch, warning count, reset, setup change and n
 | --- | --- | --- |
 {placements}
 
-I wrote the second rule after seeing the seven-day follow-ups for these 15 cases. I [fixed it before running this comparison](https://github.com/omerkaissi/security-operations-lab/commit/3c36b89d803b19669c1c131c5fce345a63387e95). The [log](data-report.md#source) has no incident labels, so I can measure workload but can't tell which rule is more accurate.
+I wrote the second rule after seeing the seven-day follow-ups for these 15 cases. I [fixed the rule before running the comparison](https://github.com/omerkaissi/security-operations-lab/commit/3c36b89d803b19669c1c131c5fce345a63387e95). The [log](data-report.md#source) has no incident labels. I can measure workload, but I can't tell which rule is more accurate.
 
-With [IAM-UEBA v1](https://zenodo.org/records/22871318) in `data/raw/`, run `python3 scripts/report_priority_rules.py --check` to verify both tables and the case placements.
+With [IAM-UEBA v1](https://zenodo.org/records/22871318) in `data/raw/`, run `python3 scripts/report_priority_rules.py --check` to verify this page and the daily counts.
 """
 
 
