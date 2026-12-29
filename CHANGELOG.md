@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28  How I reviewed the sign-ins
+
+The case notes explain how I reviewed ten sign-ins after a warning and five without one. The simulation guide explains why the 16 fictional scenarios are still useful.
+
 ## 2026-12-28  Sign-in reviews and simulation exercises
 
 The [README](README.md) now opens with a sign-in review and shows how to try the offline demo. The [simulation guide](docs/simulation/README.md) collects the fictional investigations, phishing walkthrough, hands-on exercise and commands for the labeled test set.
