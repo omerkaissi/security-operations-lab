@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28  How I chose the review method
+
+The README explains why I compared two time windows, how I kept follow-ups out of the initial decisions and where Codex helped with implementation.
+
 ## 2026-12-28  How I reviewed the sign-ins
 
 The case notes explain how I reviewed ten sign-ins after a warning and five without one. The simulation guide explains why the 16 fictional scenarios are still useful.
