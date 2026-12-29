@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28  Sign-in priority and daily workload
+
+I [compared two priority rules](docs/priority-rules.md) across 21,496 sign-ins. High and Medium combined fell 68%, from 66.7 to 21.5 sign-ins a day, while the total marked High rose from 598 to 766.
+
 ## 2026-12-28  How I chose the review method
 
 The README explains why I compared two time windows, how I kept follow-ups out of the initial decisions and where Codex helped with implementation.
